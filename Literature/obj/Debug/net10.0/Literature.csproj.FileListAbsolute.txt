@@ -13,3 +13,4 @@ C:\Users\stas\source\repos\Literature\Literature\obj\Debug\net10.0\Literature.pd
 C:\Users\stas\source\repos\Literature\Literature\obj\Debug\net10.0\Literature.genruntimeconfig.cache
 C:\Users\stas\source\repos\Literature\Literature\obj\Debug\net10.0\ref\Literature.dll
 C:\Users\stas\source\repos\Literature\Literature\obj\Debug\net10.0\Literature.csproj.Up2Date
+C:\Users\stas\source\repos\Literature\Literature\obj\Debug\net10.0\Literature.sourcelink.json

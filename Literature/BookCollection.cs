@@ -1,36 +1,70 @@
-﻿using System.Collections.Generic;
-using System.Linq;
+﻿using System;
+using System.Collections.Generic;
 
 namespace Literature
 {
-    // класс для хранения, добавления и получения списка книг
     public class BookCollection
     {
-        private List<Book> books = new List<Book>();
-
-        // свойство только для чтения для списка books
-        public IReadOnlyList<Book> Books => books;
+        private LibraryCollection<Book> books = new LibraryCollection<Book>();
+        public IReadOnlyCollection<Book> Books
+        {
+            get
+            {
+                return books;
+            }
+        }
 
         public void Add(Book book)
         {
             books.Add(book);
         }
 
-        // ? явно указывает на то что может быть возвращен null
         public Book? FindById(int id)
         {
-            // возвращаем тот элемент списка book, в котором нужный id
-            return books.FirstOrDefault(book => book.Id == id);
+            foreach (Book book in books)
+            {
+                if (book.Id == id)
+                {
+                    return book;
+                }
+            }
+
+            return null;
         }
 
         public List<Book> GetAll()
         {
-            return books.ToList();
+            List<Book> result = new List<Book>();
+
+            foreach (Book book in books)
+            {
+                result.Add(book);
+            }
+
+            return result;
         }
 
         public int Count()
         {
             return books.Count;
+        }
+
+        // Сортировка книг
+        public void Sort(Func<Book, Book, int> comparison)
+        {
+            books.Sort(comparison);
+        }
+
+        // Выполнение действия для каждой книги
+        public void ForEach(Action<Book> action)
+        {
+            books.ForEach(action);
+        }
+
+        // Сравнение двух книг
+        public bool CompareBooks(Book first, Book second, Func<Book, Book, bool> condition)
+        {
+            return books.Compare(first, second, condition);
         }
     }
 }

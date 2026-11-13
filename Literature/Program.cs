@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using System.Collections.Generic;
 
 namespace Literature
 {
@@ -8,6 +9,75 @@ namespace Literature
         static void Main(string[] args)
         {
             Library library = new Library();
+
+            // 2 - Ковариантность
+            IEnumerable<Book> bookEnumerable = library.Collection.Books;
+            IEnumerable<object> objectEnumerable = bookEnumerable;
+            foreach (object item in objectEnumerable)
+            {
+                Console.WriteLine(item.GetType().Name);
+            }
+
+            // 2 - Контравариантность
+            IEqualityComparer<object> objectComparer = EqualityComparer<object>.Default;
+            IEqualityComparer<Book> bookComparer = objectComparer;
+            List<Book> books = library.Collection.GetAll();
+            if (books.Count >= 2)
+            {
+                bool areEqual = bookComparer.Equals(books[0], books[1]);
+                Console.WriteLine("Результат сравнения книг: " + areEqual);
+            }
+
+
+
+            // 3 - Делегаты
+
+            // сортировка с помощью func
+            // по году издания
+            Func<Book, Book, int> sortByYear = (first, second) =>
+            {
+                return first.Year.CompareTo(second.Year);
+            };
+            // передаем условие сортировки в коллекцию
+            library.Collection.Sort(sortByYear);
+            Console.WriteLine("\n=== Сортировка книг по году издания ===");
+
+
+            // действие - вывести название и год
+            Action<Book> showBook = book =>
+            {
+                Console.WriteLine(book.Title + " — " + book.Year);
+            };
+            // передаём действие в коллекцию
+            library.Collection.ForEach(showBook);
+
+
+            // сравнение книг с помощью func
+            // совпадают ли годы издания
+            Func<Book, Book, bool> sameYear = (first, second) =>
+            {
+                return first.Year == second.Year;
+            };
+
+            // получаем список книг для сравнения
+            List<Book> booksForComparison = library.Collection.GetAll();
+
+            // cравниваем первые две книги
+            if (booksForComparison.Count >= 2)
+            {
+                bool result = library.Collection.CompareBooks(
+                    booksForComparison[0],
+                    booksForComparison[1],
+                    sameYear
+                );
+
+                Console.WriteLine("\n=== Сравнение книг ===");
+                Console.WriteLine("У книг совпадает год издания: " + result);
+            }
+
+
+
+            // 1 - Консольная программа
             CatalogService service = new CatalogService();
             bool running = true;
 
