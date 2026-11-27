@@ -10,13 +10,31 @@ namespace Literature
         {
             Library library = new Library();
 
+            // Создаём объект логирования
+            Logger logger = new Logger();
+
+            // Подключаем вывод в консоль и файл
+            LogPrinter printer = new LogPrinter(
+                logger,
+                true,
+                true
+            );
+
+            // Записываем запуск программы
+            logger.Log<string>(
+                "Программа библиотеки запущена",
+                message => message
+            );
+
             // 2 - Ковариантность
             IEnumerable<Book> bookEnumerable = library.Collection.Books;
             IEnumerable<object> objectEnumerable = bookEnumerable;
+            /*
             foreach (object item in objectEnumerable)
             {
                 Console.WriteLine(item.GetType().Name);
             }
+            */
 
             // 2 - Контравариантность
             IEqualityComparer<object> objectComparer = EqualityComparer<object>.Default;
@@ -25,7 +43,7 @@ namespace Literature
             if (books.Count >= 2)
             {
                 bool areEqual = bookComparer.Equals(books[0], books[1]);
-                Console.WriteLine("Результат сравнения книг: " + areEqual);
+                // Console.WriteLine("Результат сравнения книг: " + areEqual);
             }
 
 
@@ -40,9 +58,13 @@ namespace Literature
             };
             // передаем условие сортировки в коллекцию
             library.Collection.Sort(sortByYear);
-            Console.WriteLine("\n=== Сортировка книг по году издания ===");
+            // Console.WriteLine("\n=== Сортировка книг по году издания ===");
+            logger.Log<string>(
+                "Коллекция книг отсортирована по году издания",
+                message => message
+            );
 
-
+            /*
             // действие - вывести название и год
             Action<Book> showBook = book =>
             {
@@ -50,6 +72,7 @@ namespace Literature
             };
             // передаём действие в коллекцию
             library.Collection.ForEach(showBook);
+            */
 
 
             // сравнение книг с помощью func
@@ -70,9 +93,15 @@ namespace Literature
                     booksForComparison[1],
                     sameYear
                 );
+                logger.Log<bool>(
+                    result,
+                    value => "Результат сравнения книг: " + value
+                );
 
+                /*
                 Console.WriteLine("\n=== Сравнение книг ===");
                 Console.WriteLine("У книг совпадает год издания: " + result);
+                */
             }
 
 
@@ -170,7 +199,7 @@ namespace Literature
                         break;
 
                     case "8":
-                        AddBook(library);
+                        AddBook(library, logger);
                         break;
 
                     case "0":
@@ -186,7 +215,7 @@ namespace Literature
             Console.WriteLine("Программа завершена.");
         }
 
-        static void AddBook(Library library)
+        static void AddBook(Library library, Logger logger)
         {
             Console.Write("Название книги: ");
             string title = Console.ReadLine() ?? "";
@@ -293,6 +322,7 @@ namespace Literature
                 pages);
 
             library.AddBook(book);
+            logger.Log<Book>(book, item => "Добавлена книга: " + item.Title);
 
             Console.WriteLine("Книга добавлена в каталог.");
         }
